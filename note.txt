@@ -1,0 +1,103 @@
+Design a pixel-perfect admin dashboard for a university clearance system, focusing only on **Departmental staff** (e.g., Bursary, Library, HOD).
+
+The layout and UI must follow the exact structure and styling of the two uploaded reference screens:
+- Student Dashboard (2048x1456)
+- Course Registration Overview (1688x2047)
+
+---
+
+🧩 TOTAL PAGES: 4 for all staff, +1 for HODs
+
+---
+
+🟪 **Page 1: Login Page**
+- Fields: `Email or Username`, `Password`
+- Button: `Sign In`
+- On successful login:
+  - If user role is `HOD` → Redirect to HOD Dashboard
+  - Else → Redirect to staff Dashboard
+
+---
+
+🟪 **Page 2: staff Dashboard**
+*Applicable to all staff (Library, Bursary, Security, etc.)*
+
+**Layout:**
+- **Left Sidebar (250px fixed)**:
+  - Dashboard (active)
+  - Pending Requests
+  - Reviewed Requests
+  - Profile Settings
+  - Logout
+
+- **Main Content Panel**:
+  - Welcome Text: “Welcome Back, [staff Name]”
+  - Role Display: e.g., “Department: Bursary staff”
+  - 3 Stat Cards:
+    - 🔵 Pending Requests: [Number]
+    - ✅ Approved Requests: [Number]
+    - ❌ Rejected Requests: [Number]
+  - Recent Activity Feed List:
+    - ✔️ You approved Jane Doe – 11:30AM
+    - ❌ You rejected John Doe – Missing Receipt
+
+🡆 Actions:
+- Clicking “Pending Requests” opens the Clearance Approval Page
+- Clicking “Reviewed Requests” opens the History Page
+
+---
+
+🟪 **Page 3: Clearance Approval Page**
+*Where staff approve/reject student clearance*
+
+**Layout:**
+- Table with columns:
+  - Student Name
+  - Matric Number
+  - Program
+  - Uploaded Document (View/Download)
+  - Comments (text input)
+  - Action: [Approve] [Reject]
+
+- Approve button updates record as approved and logs in history
+- Reject requires reason and updates student’s status
+
+🡆 Action:
+- Approval → Refreshes count on Dashboard
+- Rejection → Sends feedback to student & dashboard updates
+
+---
+
+🟪 **Page 4: Reviewed Requests (History Page)**
+
+**Layout:**
+- Table with filters:
+  - Status: All | Approved | Rejected
+  - Session
+  - Date
+- Table columns:
+  - Student Name
+  - Matric Number
+  - Status (badge)
+  - Date Reviewed
+  - Reviewed By
+
+🡆 Action:
+- Used for tracking and audit logs
+
+---
+
+🟪 **Page 5: Course Registration Approval Page (Only for HODs)**
+
+**Layout:**
+- Table of submitted course forms
+  - Student Name
+  - Matric Number
+  - No. of Courses
+  - Units
+  - View Course Form (modal)
+  - Action: [Approve] [Reject]
+
+🡆 Action:
+- Approve locks student’s registration
+- Reject sends back form with comment
